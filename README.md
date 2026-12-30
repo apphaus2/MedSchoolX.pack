@@ -1,37 +1,25 @@
 # MedSchoolX.pack
 
-Course content for [MedSchoolX](https://github.com/apphaus2/MedSchoolX), a non-commercial game that teaches
-entry-level healthcare jobs: what the game shows for each course, in every language the course has, and the
-source material it was written from.
+Course packs for MedSchoolX, a game that plays out medical school.
 
-This repository is being set up. The layout below is the plan; folders appear as they are filled.
+The packs are published as **releases** of this repository. Each release holds:
 
-## Layout
+- `pack.json`: the list of courses, one row each, with title, languages, file name, version, size and sha256.
+- `<course>.pak`: one file per course, holding everything that course needs in every language it has: the course
+  text, its figures, and the source material the course was written from.
 
-| Folder | What it holds |
-| --- | --- |
-| `courses/<course>/` | One pack per course, with every language inside it. |
-| `courses/<course>/<language>.json` | The text of the course in one language: readings, lecture scripts, lab steps, exam questions and the phrases the game listens for. The game loads only the language in use. |
-| `courses/<course>/figures/` | The figures of the readings. A figure with no words in it is shared by every language. |
-| `courses/<course>/pack.json` | Which languages the pack has, its version, and which source backs which chapter or section. |
-| `courses/<course>/CREDITS.md` | Title, authors, publisher and license of everything in the pack. |
-| `sources/<language>/<source>/` | The source material itself, as text, one folder per book or document, with a `SOURCE.md` that gives its address, its license as the source states it, and the date it was fetched. The game does not download this part. It is for translators, reviewers and anyone who wants to check the game against its sources. |
+Nothing else is kept here. The course text, the tools that build the packs and the source material as it was fetched
+are kept with the game.
 
-A language appears in the game for a course only when that course's pack has it.
+## The file format
+
+A `.pak` is one xz stream (LZMA2, CRC64) over a small container that starts with the line `MSXPAK1` and a JSON index
+of the files inside. The game checks the sha256 from `pack.json` before it unpacks a file, and refuses a pack that
+is damaged, cut short or that names a path outside its own folder.
 
 ## Licenses
 
-The `LICENSE` file of this repository (MIT) covers only what was written for it: the tools, the indexes and
-this page. It does NOT cover the course text, the figures or the source material.
-
-- Each source keeps its own license, stated in its `SOURCE.md`. They are open licenses: public domain,
-  CC BY, CC BY-SA, CC BY-NC and CC BY-NC-SA.
-- NonCommercial sources are here because MedSchoolX is non-commercial: it is not sold and carries no ads or
-  purchases. Anyone who reuses this material must follow the license of each piece.
-- ShareAlike text stays under its own license, and so does any translation of it.
-- A source with no open license is not copied here. It is listed with its address and what the course took
-  from it.
-
-## Not a clinical reference
-
-This is study material for a game. Do not use it to make decisions about the care of a real person.
+The `LICENSE` file of this repository covers this page only. The material inside a pack is credited source by
+source: every pack carries a `CREDITS.md` and, beside each source, a `SOURCE.md` that names the title, the authors,
+the license and where the copy came from. Much of it is under Creative Commons licenses, some of them NonCommercial
+or ShareAlike, and those terms apply to anyone who reuses it. The game is non-commercial.
